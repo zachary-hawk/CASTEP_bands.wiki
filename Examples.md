@@ -9,7 +9,7 @@ Starting off with Si2, we have short code to produce a band structure
 
 ```python
 import numpy as np
-import CASTEP_bands as cb
+from CASTEPbands import Spectral
 import matplotlib.pyplot as plt
 import matplotlib
 
@@ -24,12 +24,14 @@ fig,ax=plt.subplots()
 fontsize=20
 
 # Initialise the bands data
-Si_bands  = cb.Spectral('Si',zero_fermi=True)
+Si_bands  = Spectral.Spectral('Si',zero_fermi=True)
 
 # Plot simple band structure
 Si_bands.plot_bs(ax)
 ```
 
+
+[[https://github.com/zachary-hawk/CASTEP_bands/blob/main/Examples/Si_bands/Si_bands.png]]
 
 
 ## Si density of states
@@ -38,7 +40,7 @@ Some more code resulting in a density of states.
 
 ```python
 import numpy as np
-import CASTEP_bands as cb
+from CASTEPbands import Spectral
 import matplotlib.pyplot as plt
 import matplotlib
 
@@ -53,12 +55,15 @@ fig,ax=plt.subplots()
 fontsize=20
 
 # Initialise the bands data
-Si_bands  = cb.Spectral('Si',zero_fermi=True)
+Si_bands  = Spectral.Spectral('Si',zero_fermi=True)
 
 # Plot simple band structure
 Si_bands.plot_dos(ax)
 
 ```
+
+[[https://github.com/zachary-hawk/CASTEP_bands/blob/main/Examples/Si_dos/Si_dos.png]]
+
 
 ## Bandstructure and DOS with grid spec
 
@@ -66,7 +71,7 @@ Here is an example of a more involved plot using ```gridspec``` to display a ban
 
 ```python
 import numpy as np
-import CASTEP_bands as cb
+from CASTEPbands import Spectral
 import matplotlib.pyplot as plt
 import matplotlib
 import matplotlib.gridspec as gridspec
@@ -89,9 +94,9 @@ dos_ax = fig.add_subplot(gs[1])
 fontsize=20
 
 # Initialise the bands data
-Fe_bands  = cb.Spectral('Fe_bands',zero_fermi=True)
+Fe_bands  = Spectral.Spectral('Fe_bands',zero_fermi=True)
 # Initialise the dos dat
-Fe_dos  = cb.Spectral('Fe_dos',zero_fermi=True)
+Fe_dos  = Spectral.Spectral('Fe_dos',zero_fermi=True)
 
 # Band structure axis, add some customisations
 
@@ -106,6 +111,9 @@ Fe_dos.plot_dos(dos_ax,
                 labely = False)
 
 ```
+
+[[https://github.com/zachary-hawk/CASTEP_bands/blob/main/Examples/Si_bands_dos/Si_bands_dos.png]]
+
 # Mulliken projections in Fe
 
 Here we show some examples of how using the ```pdos``` flag in both band structures and dos can show information about the orbital populations
@@ -115,7 +123,7 @@ Using the ```pdos``` flag applies the orbital character at each k-point. The ble
 
 ```python
 import numpy as np
-import CASTEP_bands as cb
+from CASTEPbands import Spectral
 import matplotlib.pyplot as plt
 import matplotlib
 
@@ -130,13 +138,15 @@ fig,ax=plt.subplots()
 fontsize=20
 
 # Initialise the bands data
-Fe_bands  = cb.Spectral('Fe',zero_fermi=True)
+Fe_bands  = Spectral.Spectral('Fe',zero_fermi=True)
 
 # Plot simple band structure
 Fe_bands.plot_bs(ax,
                  pdos=True,
                  Elim=[-7,20])
 ``` 
+
+[[https://github.com/zachary-hawk/CASTEP_bands/blob/main/Examples/Fe_bands/Fe_bands.png]]
 
 
 ## Fe PDOS
@@ -145,7 +155,7 @@ We can split the DOS up into different contributions using the ```pdos``` flag.
 
 ```python
 import numpy as np
-import CASTEP_bands as cb
+from CASTEPbands import Spectral
 import matplotlib.pyplot as plt
 import matplotlib
 
@@ -160,12 +170,13 @@ fig,ax=plt.subplots()
 fontsize=20
 
 # Initialise the bands data
-Fe_bands  = cb.Spectral('Fe',zero_fermi=True)
+Fe_bands  = Spectral.Spectral('Fe',zero_fermi=True)
 
 # Plot simple dos with projected mulliken
 Fe_bands.plot_dos(ax,
                   pdos=True,
                   Elim=[-7,20],
                   dE=1e-1,
-                  pdos_colors = ['red','green','blue','gold']) # We have 4 angular momenta, s,p,d,f so specify 4 colours
+                  pdos_colors = ['blue','red','green','black']) # We have 4 angular momenta, s,p,d,f so specify 4 colours
 ```
+[[https://github.com/zachary-hawk/CASTEP_bands/blob/main/Examples/Fe_dos/Fe_dos.png]]
