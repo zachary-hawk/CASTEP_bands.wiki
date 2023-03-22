@@ -65,3 +65,41 @@ fontsize : _int, optional_
 camp : _str, optional_
 > Set the matplotlib colormap cycler
 
+show_fermi : _bool, optional_
+> Display a line showing the location of the Fermi energy
+
+fermi_line_style : _str, optional_
+> Style of the line showing the Fermi energy
+
+fermi_line_color : _str, optional_
+> Colour of the line showing the Fermi energy
+
+fermi_linewidth : _float, optional_
+> Width of the line showing the Fermi energy
+
+linestyle : _str, optional_
+> Line style for the bands
+
+linewidth : _str, optional_
+> Line width of the bands
+
+sym_lines : _bool, optional_
+> Show vertical lines marking the position of the high symmetry points
+
+spin_index : _int or array, optional_
+> Specify which spin index should be shown for spin-polarised calculation
+
+Elim : _float array, len=2, optional_
+> Upper and lower plotting limits for the energy axis
+
+axes_only : _bool, optional_
+> Generate only the axes with the symmetry labels and energy axis, do not plot the band structure. 
+
+pdos_species : _bool, optional_
+> Use species projection rather than angular momentum when colouring the band structure by Mulliken
+
+pdos_popn_select : _int array, len=2 , optional_
+> Array of species index and angular momentum quantum number to highlight bands with that character
+
+band_ids _int array, optional_
+> Specify which bands should be plotted
