@@ -225,5 +225,5 @@ width : _float, optional_
 loc : _str or int, optional_
 > Matplotlib legend location argument
 
-
-
+### Notes
+This Module has been written with Python notebooks in mind. The plot_dos function will store the DOS and the pdos data such that it can be reused. Calculating these can take several seconds, this is then reduced if a subsequent calculation only changes the plots appearance and not the details of the DOS.
