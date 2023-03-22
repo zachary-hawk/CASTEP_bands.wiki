@@ -180,3 +180,7 @@ Fe_bands.plot_dos(ax,
                   pdos_colors = ['blue','red','green','black']) # We have 4 angular momenta, s,p,d,f so specify 4 colours
 ```
 [[https://github.com/zachary-hawk/CASTEP_bands/blob/main/Examples/Fe_dos/Fe_dos.png]]
+
+
+### Notes
+These types of plots let us extract interesting information about the electrons in the material. For example, we can see that the electrons at the Fermi energy are of _d_ character and that these bands are localised, as one should expect for a ferromagnet. 
